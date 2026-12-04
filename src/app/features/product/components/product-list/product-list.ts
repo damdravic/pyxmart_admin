@@ -1,6 +1,6 @@
 import { Component, inject, OnInit, PLATFORM_ID, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { ProductAdminDTO } from '../../models/product';
+import { ProductAdminDTO } from '../../models/product-admin-dto';
 import { ProductService } from '../../services/product-service';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { ProductCardA } from '../../cards/product-card-a/product-card-a';
@@ -13,33 +13,32 @@ import { ProductCardA } from '../../cards/product-card-a/product-card-a';
 })
 export class ProductList implements OnInit {
 
-  productList = signal< ProductAdminDTO[]>([]) ;
+  productList = signal<ProductAdminDTO[]>([]);
 
   private productService = inject(ProductService);
 
   private platformId = inject(PLATFORM_ID);
 
   ngOnInit(): void {
-   
-      this.productService.getAll().subscribe({
+
+    this.productService.getAll().subscribe({
 
 
-        next: (response) => {
+      next: (response) => {
+        this.productList.set(response.data.productsAdminDTO);
+        console.log("Response -> ", this.productList());
 
-          this.productList.set(response.data.productsAdminDTO);
-          console.log("Response -> ", this.productList());
+      },
 
-        },
+      error: (err) => {
 
-        error: (err) => {
+        console.error('[getAll] Corp răspuns:', err.error);
+      }
 
-          console.error('[getAll] Corp răspuns:', err.error);
-        }
-
-      });
-    }
-
+    });
   }
+
+}
 
 
 

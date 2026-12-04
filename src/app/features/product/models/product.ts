@@ -1,49 +1,22 @@
-export interface ProductAdminDTO{
-    
-    id : number;
-    name : string;
-    code : string;
+export interface Product {
+    id?:number,
+    name:string ,
+    mpnCode: string;
+    sku : string;
+    bareCode : string;
     slug : string;
-    shortDescription : string;
-    description : string;
-    categoryId : number;
-    brandId : number;
-    status : string;
-    featured : string ;
-    metaTitle : string;
-    metaDescription : string;
-    metaKeywords : string;
-    createdAt : Date | undefined;
-    updatedAt : Date | undefined;
-    publishedAt : Date | null |undefined;
+    shortDescription: string;
+    description: string;
+    categoryId: number | null;
+    brandId: number | null;
+    status: string;
+    featured: boolean;
 
-    purchasePrice : number;
-    sellingPrice : number;
-    vatRateId : number;
- 
+    metaTitle: string;
+    metaDescription: string;
+    metaKeywords: string;
 
-
-} 
-
-
-export const initProductAdminDTO : ProductAdminDTO= {
-    id: 0,
-    name: "",
-    code: "",
-    slug: "",
-    shortDescription: "",
-    description: "",
-    categoryId: 0,
-    brandId: 0,
-    status: "",
-    featured: "",
-    metaTitle: "", 
-    metaDescription: "",
-    metaKeywords: "",
-    createdAt: undefined,
-    updatedAt: undefined,
-    publishedAt: undefined,
-    purchasePrice: 0,
-    sellingPrice: 0,
-    vatRateId: 0
+    createdAt ?: string;
+    updateAt ?: string; 
+    publishedAt ?: string;
 }

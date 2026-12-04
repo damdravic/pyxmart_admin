@@ -53,8 +53,9 @@
     <p>Products: {{ productList().length }}</p>
 
 
-    @for(product of productList(); track product.id){
-        <app-product-card-a [product] = "product"></app-product-card-a>
+    @for(productItem of productList(); track productItem.product.id){
+        {{productItem.product.id}}
+        <app-product-card-a [productDTO] = "productItem"></app-product-card-a>
 
  
     

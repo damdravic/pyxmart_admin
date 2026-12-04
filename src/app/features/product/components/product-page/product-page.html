@@ -1,1 +1,239 @@
-<p>product-page works!</p>
+<form [formGroup]="productForm" (ngSubmit)="saveProduct()" class="min-h-screen bg-base-200 p-4 lg:p-6">
+
+  <!-- Header -->
+  <div class="mb-6 flex flex-wrap items-center justify-between gap-4">
+    <div>
+      <div class="text-sm breadcrumbs">
+        <ul>
+          <li>Products</li>
+          <li>Add product</li>
+        </ul>
+      </div>
+      <h1 class="text-2xl font-bold">Add New Product</h1>
+      <p class="text-sm text-base-content/60">
+        Manage product information, images and inventory.
+      </p>
+    </div>
+
+    <div class="flex gap-2">
+      <button class="btn btn-outline btn-sm">Cancel</button>
+      <button class="btn btn-primary btn-sm">Save Product</button>
+    </div>
+  </div>
+
+  <!-- Main layout -->
+  <div class="grid grid-cols-1 gap-6 xl:grid-cols-3">
+
+    <!-- Left column -->
+    <div class="space-y-6 xl:col-span-2">
+
+      <!-- Product information -->
+      <div formGroupName="productBase" class="card bg-base-100 shadow-sm">
+        <div class="card-body">
+          <h2 class="card-title text-lg">Product Information</h2>
+
+          <div class="space-y-4">
+            <div class="form-control">
+              <label class="label">
+                <span class="label-text font-medium">Product Name * {{productAdminDTO()?.product.name}}</span>
+              </label>
+              <input type="text" formControlName="name" class="input input-bordered w-full"
+                placeholder="Enter product name">
+            </div>
+
+            <div class="form-control">
+              <label class="label">
+                <span class="label-text font-medium">Slug *</span>
+              </label>
+              <input type="text" class="input input-bordered w-full" formControlName="slug" placeholder="product-slug">
+            </div>
+
+            <div class="form-control">
+              <label class="label">
+                <span class="label-text font-medium">Description</span>
+              </label>
+              <textarea class="textarea textarea-bordered w-full" rows="5" formControlName="description"
+                placeholder="Product description..."></textarea>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product images -->
+      <div class="card bg-base-100 shadow-sm">
+        <div class="card-body">
+          <div class="flex flex-wrap justify-between gap-2">
+            <h2 class="card-title text-lg">Product Images</h2>
+            <span class="badge badge-ghost">Maximum 7 images</span>
+          </div>
+
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+
+            <!-- Main image -->
+            <div class="sm:col-span-2">
+              <div class="relative flex aspect-4/3 items-center justify-center
+                          overflow-hidden rounded-xl border-2 border-primary bg-base-200">
+                <img [src]="serverImagesPath + mainImage()?.imageUrl" class="h-full w-full object-contain p-4"
+                  alt="Main product image">
+
+                <span class="badge badge-primary absolute left-3 top-3">
+                  MAIN IMAGE
+                </span>
+              </div>
+            </div>
+
+            <!-- Thumbnails -->
+            <div class="grid grid-cols-3 gap-2 sm:grid-cols-2">
+              @for(img of noPrimaryImages();track img.id){
+              <div class="relative aspect-square overflow-hidden rounded-lg border-2 border-primary">
+                <img [src]="img.imageUrl ? serverImagesPath + img.imageUrl : 'https://placehold.co/200x200.png' "
+                  class="h-full w-full object-contain" alt="Image 1">
+              </div>
+              }
+
+
+
+              <!-- Add image -->
+              <label class="flex aspect-square cursor-pointer flex-col items-center
+                            justify-center rounded-lg border-2 border-dashed
+                            border-base-300 hover:border-primary hover:bg-base-200">
+                <span class="text-2xl">+</span>
+                <span class="text-xs">Add image</span>
+                <input type="file" accept="image/*" class="hidden">
+              </label>
+
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Organization -->
+      <div formGroupName="productBase" class="card bg-base-100 shadow-sm">
+        <div class="card-body">
+          <h2 class="card-title text-lg">Organization</h2>
+
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <div class="form-control">
+              <label class="label">
+                <span class="label-text">Category *</span>
+              </label>
+              <select class="select select-bordered w-full">
+                @for(category of categoryList(); track category.id){
+
+                <option [value]="category.id" [selected]="category.id === productAdminDTO()?.product.categoryId">
+                  {{category.name}}</option>
+                }
+              </select>
+            </div>
+
+            <div class="form-control">
+              <label class="label">
+                <span class="label-text">Brand</span>
+              </label>
+              <select class="select select-bordered w-full">
+                <option disabled selected>Select brand</option>
+                <option>Samsung</option>
+                <option>Apple</option>
+              </select>
+            </div>
+
+            <div class="form-control">
+              <label class="label">SKU</label>
+              <input type="text" class="input input-bordered w-full" formControlName="sku" placeholder="SKU-001">
+            </div>
+
+            <div class="form-control">
+              <label class="label">MPN Code</label>
+              <input type="text" formControlName="mpnCode" class="input input-bordered w-full">
+            </div>
+
+            <div class="form-control sm:col-span-2">
+              <label class="label">Barcode</label>
+              <input type="text" formControlName="bareCode" class="input input-bordered w-full">
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Right column -->
+    <div class="space-y-6">
+
+      <!-- Status -->
+      <div class="card bg-base-100 shadow-sm">
+        <div class="card-body">
+          <h2 class="card-title text-lg">Product Status</h2>
+
+          <div class="flex items-center justify-between">
+            <span>Active</span>
+            <input type="checkbox" class="toggle toggle-primary">
+          </div>
+
+          <div class="flex items-center justify-between">
+            <span>Featured</span>
+            <input type="checkbox" class="toggle toggle-primary">
+          </div>
+        </div>
+      </div>
+
+      <!-- Pricing -->
+      <div formGroupName="financial" class="card bg-base-100 shadow-sm">
+        <div class="card-body">
+          <h2 class="card-title text-lg">Pricing</h2>
+
+          <div class="form-control">
+            <label class="label">Purchase Price (RON)</label>
+            <input formControlName="purchasePrice" type="number" class="input input-bordered w-full" placeholder="0.00">
+          </div>
+
+          <div class="form-control">
+            <label class="label">Selling Price (RON) *</label>
+            <input formControlName="sellingPrice" type="number" class="input input-bordered w-full" placeholder="0.00">
+          </div>
+
+          <div class="form-control">
+            <label class="label">VAT Rate</label>
+            <select class="select select-bordered w-full">
+              <option>21%</option>
+              <option>11%</option>
+              <option>0%</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Inventory -->
+      <div class="card bg-base-100 shadow-sm">
+        <div class="card-body">
+          <h2 class="card-title text-lg">Inventory</h2>
+
+          <div class="form-control">
+            <label class="label">Warehouse</label>
+            <select class="select select-bordered w-full">
+              <option>Main Warehouse</option>
+            </select>
+          </div>
+
+          <div class="form-control">
+            <label class="label">Quantity</label>
+            <input type="number" class="input input-bordered w-full" placeholder="0">
+          </div>
+
+          <div class="form-control">
+            <label class="label">Reserved</label>
+            <input type="number" class="input input-bordered w-full" value="0">
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="flex justify-between">
+            <span class="text-sm text-base-content/60">Available stock</span>
+            <span class="font-bold">0</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</form>

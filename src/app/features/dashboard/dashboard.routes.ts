@@ -29,6 +29,11 @@ export const dashboardRoutes = [
             path : 'brand',
             loadComponent : () => import('../brand/components/brand/brand-list')
             .then(m => m.BrandList)
+        },
+        {
+            path: 'product_page/:id',
+            loadComponent : () => import('./../product/components/product-page/product-page')
+            .then(m => m.ProductPage)
         }
        
     ]

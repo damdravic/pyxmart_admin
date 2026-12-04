@@ -4,7 +4,7 @@
 
     <!-- ID -->
     <div class="text-sm font-medium text-gray-500">
-       {{product().id}}
+       {{productDTO().product.id}}
     </div>
 
     <!-- Main Image -->
@@ -12,7 +12,7 @@
         class="flex h-16 w-16 items-center justify-center overflow-hidden rounded-lg border border-gray-200 bg-gray-50">
 
         <img
-            src="assets/images/product-placeholder.png"
+            [src]=" 'http://localhost:8081/appImages/productImages/'+ productDTO().product.id + '/' + getMainImageUrl(productDTO().productImages) "
             alt="Product"
             class="h-full w-full object-contain" />
 
@@ -21,16 +21,16 @@
     <!-- Product Info -->
     <div class="min-w-0">
         <p class="truncate text-sm font-semibold text-gray-800">
-           {{product().name}}
+           {{productDTO().product.id}}
         </p>
 
         <div class="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-xs text-gray-500">
             <span>
-                Code: <strong class="font-medium text-gray-700"> {{product().code}}</strong>
+                Code: <strong class="font-medium text-gray-700"> {{productDTO().product.id}}</strong>
             </span>
 
             <span>
-                Brand: <strong class="font-medium text-gray-700">{{product().brandId}}</strong>
+                Brand: <strong class="font-medium text-gray-700">{{productDTO().product.id}}</strong>
             </span>
         </div>
     </div>
@@ -48,7 +48,7 @@
 
         <!-- Edit -->
         <button
-            type="button"
+            type="button" [routerLink]="['/product_page',productDTO().product.id]"
             class="rounded-lg border border-gray-300 px-3 py-2 text-sm font-medium text-gray-700
                    transition hover:bg-gray-100">
             Edit
