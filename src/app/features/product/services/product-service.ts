@@ -7,6 +7,7 @@ import { ProductRequest } from '../models/product-request';
 
 @Service()
 export class ProductService {
+    
     getProductAdminDTOById(id: string) {
       return this.http.get<HttpResponse<{productAdminDTO : ProductAdminDTO}>>(
         `${this.server}/admin/product/getProductAdminDTOById/${id}`,{withCredentials: true}
@@ -26,20 +27,32 @@ export class ProductService {
 
 
     createNewProduct(productRequest : ProductRequest,images : File[]) {
-
       const productFormData = this.getFormDataProduct(productRequest,images);
-        
       return  this.http.post<HttpResponse<{productRequest : ProductRequest}>>(
             `${this.server}/admin/product/new` , productFormData  , {withCredentials : true}
         )
     }
 
+    saveNewProductImages(productId: Number, images : File[]){
+      const newImagesFormData = new FormData();
+
+       newImagesFormData.append('productId',productId.toString());
+
+      images.forEach(image => {
+        newImagesFormData.append('images',image)
+      })
+
+      this.http.post<void>(
+        `${this.server}/admin/product/addNewImages`,newImagesFormData,{withCredentials : true}
+      )
+
+    }
+
+
 
 
     getFormDataProduct(productRequest: ProductRequest , images : File[]) {
-       
       const formData = new FormData();
-
       formData.append(
         'productRequestDTO',
         new Blob(
@@ -53,7 +66,6 @@ export class ProductService {
       })
 
       return formData;
-
     }
 
 
@@ -63,6 +75,12 @@ export class ProductService {
         )
     }
    
+    deleteImageById(imageId: number) {
+      return this.http.delete<void>(
+        `${this.server}/admin/product/deleteProductImageById/${imageId}`, {withCredentials : true}
+      )
+     
+    }
 
 
 
