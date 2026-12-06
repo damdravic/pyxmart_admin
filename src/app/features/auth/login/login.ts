@@ -3,12 +3,12 @@ import { FormsModule, NgForm } from '@angular/forms';
 import { Credentials, initialCredentials } from '../models/credentials';
 import { AuthService } from '../services/auth-service';
 import { error } from 'console';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { Store } from '@ngrx/store';
 import * as AuthActions from '../store/auth-actions';
 
 @Component({
-  imports: [FormsModule],
+  imports: [FormsModule,RouterLink],
   selector: 'app-login',
   styleUrl: './login.css',
   templateUrl: './login.html',
